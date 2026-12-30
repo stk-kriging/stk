@@ -19,7 +19,8 @@
 %
 %    STK users that wish to experiment with it are welcome to do so, but should
 %    be aware of this limitation.  We invite them to direct any questions,
-%    remarks or comments about this experimental class to the STK mailing list.
+%    remarks or comments about this experimental class to the STK issue
+%    tracker: <https://github.com/stk-kriging/stk/issues>.
 %
 % REFERENCE
 %

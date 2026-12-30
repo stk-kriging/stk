@@ -201,16 +201,12 @@ DOI: 10.1007/s11222-011-9241-4.
 
 ## Ways to get help, report bugs, ask for new features...
 
-   Use the "help" mailing-list:
-
-   <kriging-help@lists.sourceforge.net>
-   (register/browse the archives: [here](https://sourceforge.net/p/kriging/mailman))
-
-   to ask for help on STK, and the ticket manager:
+   Use the issue tracker:
 
    <https://github.com/stk-kriging/stk/issues>
 
-   to report bugs or ask for new features (do not hesitate to do so!).
+   to ask for help on STK, report bugs or ask for new features
+   (do not hesitate to do so!).
 
    If you use STK in Octave, you can also have a look there:
 

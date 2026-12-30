@@ -53,6 +53,11 @@
 * Most test functions in `examples/test_functions` are now also
   available under the CC0 license (see each file).
 
+## How to get help
+
+* The `kriging-help` mailing list is no longer in use.  Please use the
+  issue tracker instead: <https://github.com/stk-kriging/stk/issues>.
+
 -----
 
 

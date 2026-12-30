@@ -23,7 +23,8 @@
 %    generally with noise model objects, are welcome to do so, but should
 %    be aware that the API is very likely to change in the future.
 %    Please send questions, comments and suggestions about this part of the
-%    toolbox to the STK mailing list.
+%    toolbox to the STK issue tracker:
+%    <https://github.com/stk-kriging/stk/issues>.
 
 % Copyright Notice
 %
