@@ -1,5 +1,25 @@
 2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
 
+	Use the issue tracker instead of the kriging-help mailing list
+
+	* README.md: Point to the issue tracker to ask for help, instead of
+	the kriging-help mailing list, which is no longer in use.
+	* .github/ISSUE_TEMPLATE/bug_report.md: New issue template.
+	* .github/ISSUE_TEMPLATE/feature_request.md: New issue template.
+	* .github/ISSUE_TEMPLATE/question.md: New issue template.
+	* .github/ISSUE_TEMPLATE/config.yml: New file.
+	* model/noise/@stk_gaussiannoise_het0/stk_gaussiannoise_het0.m:
+	Point to the issue tracker instead of the mailing list.
+	* model/noise/@stk_gaussiannoise_het0/stk_variance_eval.m: Idem.
+	* sampling/@stk_function/stk_function.m: Idem.
+	* sampling/@stk_sampcrit_akg/stk_sampcrit_akg.m: Idem.
+	* sampling/@stk_sampcrit_ei/stk_sampcrit_ei.m: Idem.
+	* sampling/@stk_sampcrit_eqi/stk_sampcrit_eqi.m: Idem.
+	* utils/stk_plot_probdom2d.m: Idem.
+	* NEWS.md: Mention the change.
+
+2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
+
 	NEWS.md: Mention the stk_sampling_vdc_rr2 fix
 
 	* NEWS.md: Mention the fix of stk_sampling_vdc_rr2 for Octave >= 10,
