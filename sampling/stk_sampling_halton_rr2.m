@@ -62,7 +62,7 @@ end
 
 xdata = zeros (n, d);
 for j = 1:d,
-    xdata(:, j) = double (stk_sampling_vdc_rr2 (n, j));
+    xdata(:, j) = stk_sampling_vdc_rr2_mex (n, j);
 end
 
 x = stk_dataframe (xdata, colnames);

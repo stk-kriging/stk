@@ -1,5 +1,13 @@
 2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
 
+	stk_sampling_halton_rr2: Call stk_sampling_vdc_rr2_mex directly
+
+	* sampling/stk_sampling_halton_rr2.m: Call stk_sampling_vdc_rr2_mex
+	directly, instead of creating an stk_dataframe with
+	stk_sampling_vdc_rr2 and converting it back to double.
+
+2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
+
 	stk_sampling_vdc_rr2: Stop calling mexCallMATLAB from the MEX-file
 
 	Creating the output stk_dataframe from inside the MEX-file, using
