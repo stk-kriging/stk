@@ -1,3 +1,24 @@
+2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
+
+	stk_sampling_vdc_rr2: Stop calling mexCallMATLAB from the MEX-file
+
+	Creating the output stk_dataframe from inside the MEX-file, using
+	mexCallMATLAB, triggers a use-after-free in Octave >= 10 when it is
+	built with polymorphic allocators (Octave bug #66471, Debian bug
+	#1114624).  As a result, stk_sampling_halton_rr2 returned corrupted
+	points, and several tests failed in stk_param_relik, stk_param_loomse
+	and stk_param_loopvc.
+
+	* sampling/stk_sampling_vdc_rr2.c: Moved to...
+	* sampling/private/stk_sampling_vdc_rr2_mex.c: ...here.  Return a
+	plain double array instead of calling stk_dataframe using
+	mexCallMATLAB.
+	* sampling/stk_sampling_vdc_rr2.m: Now a proper function, which
+	calls stk_sampling_vdc_rr2_mex and creates the stk_dataframe.
+	* stk_init.m (stk_init__get_make_info): Register the new MEX-file.
+	* admin/octpkg/Makefile: Idem.
+	* admin/octpkg/patches/remove-buildmex.patch: Refresh.
+
 2026-01-13  Julien Bect  <julien.bect@centralesupelec.fr>
 
 	Source formatting
