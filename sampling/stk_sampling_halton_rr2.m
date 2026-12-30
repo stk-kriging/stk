@@ -61,8 +61,10 @@ else
 end
 
 xdata = zeros (n, d);
-for j = 1:d,
-    xdata(:, j) = stk_sampling_vdc_rr2_mex (n, j);
+if ~ isequal (n, 0)  % the MEX-file does not accept n = 0
+    for j = 1:d,
+        xdata(:, j) = stk_sampling_vdc_rr2_mex (n, j);
+    end
 end
 
 x = stk_dataframe (xdata, colnames);
@@ -99,6 +101,15 @@ end % function
 %! dim = 2;  cn = {'W', 'H'};  box = stk_hrect (dim, cn);
 %! x = stk_sampling_halton_rr2 (5, dim, box);
 %! assert (isequal (x.colnames, cn));
+
+%!test  % empty sample (n = 0)
+%! x = stk_sampling_halton_rr2 (0, 2);
+%! assert (isa (x, 'stk_dataframe') && isequal (size (x), [0 2]))
+
+%!test  % empty sample (n = 0), with column names
+%! cn = {'W', 'H'};  bx = stk_hrect ([0 0; 1 1], cn);
+%! x = stk_sampling_halton_rr2 (0, 2, bx);
+%! assert (isequal (size (x), [0 2]) && isequal (x.colnames, cn))
 
 %%
 % Comparison with Scilab+lowdisc

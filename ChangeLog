@@ -1,5 +1,20 @@
 2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
 
+	stk_sampling_*: Return an n x d dataframe when n = 0
+
+	* sampling/stk_sampling_vdc_rr2.m: Return an empty 0x1 dataframe
+	when n = 0, instead of raising an error in the MEX-file.
+	* sampling/stk_sampling_halton_rr2.m: Idem (0xd dataframe).
+	* sampling/stk_sampling_sobol.m: Idem.  Note that the MEX-file must
+	not be called with n = 0, since nlopt_sobol_skip would generate one
+	point anyway.
+	* sampling/stk_sampling_maximinlhs.m: Add tests for n = 0.
+	* sampling/stk_sampling_randomlhs.m: Idem.
+	* sampling/stk_sampling_randunif.m: Idem.
+	* sampling/stk_sampling_regulargrid.m: Idem.
+
+2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
+
 	stk_dataframe: Preserve the size of empty data
 
 	* arrays/@stk_dataframe/stk_dataframe.m: Preserve the size of empty

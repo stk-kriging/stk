@@ -47,7 +47,11 @@ function x = stk_sampling_vdc_rr2 (n, j)
 % Note: the MEX-file returns a plain double array.  Do not create the
 % stk_dataframe from inside the MEX-file using mexCallMATLAB: this triggers
 % a use-after-free in Octave >= 10 (Octave bug #66471).
-x = stk_dataframe (stk_sampling_vdc_rr2_mex (n, j));
+if isequal (n, 0)  % the MEX-file does not accept n = 0
+    x = stk_dataframe (zeros (0, 1));
+else
+    x = stk_dataframe (stk_sampling_vdc_rr2_mex (n, j));
+end
 
 end % function
 
@@ -67,3 +71,7 @@ end % function
 %! yref = [0.849786281294525; 0.085080398941584; 0.555668634235701];
 %! assert(stk_isequal_tolrel(y, yref, 1e-13));
    
+
+%!test  % empty sample (n = 0)
+%! x = stk_sampling_vdc_rr2 (0, 1);
+%! assert (isa (x, 'stk_dataframe') && isequal (size (x), [0 1]))
