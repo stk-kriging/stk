@@ -76,7 +76,7 @@ function x = stk_dataframe (x, colnames, rownames)
 
 if nargin == 0  % Default constructor
     
-    x_data = zeros (0, 1);
+    x_data = zeros (0, 0);
     colnames = {};
     rownames = {};
     
@@ -131,8 +131,8 @@ end
 
 if isempty (x_data)
     
-    [colnames, d] = process_names_empty (colnames, 'colnames', 2);
-    [rownames, n] = process_names_empty (rownames, 'rownames', 1);    
+    [colnames, d] = process_names_empty (colnames, 'colnames', 2, x_data);
+    [rownames, n] = process_names_empty (rownames, 'rownames', 1, x_data);
     x_data = zeros (n, d);
     
 else
@@ -203,13 +203,19 @@ end
 end % function
 
 
-function [arg, len] = process_names_empty (arg, argname, dim)
+function [arg, len] = process_names_empty (arg, argname, dim, x_data)
+
+% Size of the (empty) data along dimension dim
+len0 = size (x_data, dim);
 
 if isempty (arg)
-    len = 0;
+    len = len0;
     arg = {};
 elseif iscell (arg)
     len = numel (arg);
+    if (len0 > 0) && (len0 ~= len)
+        stk_error (errmsg_names (argname, len0), 'IncorrectSize');
+    end
     if dim == 1
         arg = reshape (arg, len, 1);
     else
@@ -246,6 +252,29 @@ end
 %!test % default constructor
 %! x = stk_dataframe ();
 %! assert (isa (x, 'stk_dataframe') && isequal (size (x), [0 0]))
+
+%!test % empty data: the number of columns is preserved
+%! x = stk_dataframe (zeros (0, 2));
+%! assert (isa (x, 'stk_dataframe') && isequal (size (x), [0 2]))
+%! assert (isequal (x.colnames, {}))
+
+%!test % empty data: the number of rows is preserved
+%! x = stk_dataframe (zeros (3, 0));
+%! assert (isa (x, 'stk_dataframe') && isequal (size (x), [3 0]))
+%! assert (isequal (x.rownames, {}))
+
+%!test % empty data: the number of columns is given by colnames
+%! x = stk_dataframe ([], {'x' 'y'});
+%! assert (isa (x, 'stk_dataframe') && isequal (size (x), [0 2]))
+%! assert (isequal (x.colnames, {'x' 'y'}))
+
+%!test % empty data: consistent number of columns and colnames
+%! x = stk_dataframe (zeros (0, 2), {'x' 'y'});
+%! assert (isa (x, 'stk_dataframe') && isequal (size (x), [0 2]))
+%! assert (isequal (x.colnames, {'x' 'y'}))
+
+%!error % empty data: inconsistent number of columns and colnames
+%! x = stk_dataframe (zeros (0, 3), {'x' 'y'});
 
 %!test
 %! y = stk_dataframe (rand (3, 2));
