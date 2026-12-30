@@ -35,6 +35,16 @@
   (it used to be 0x0).  An error is raised if the number of column
   names (or row names) is inconsistent with the size of empty data.
 
+## Design of experiments
+
+* `stk_sampling_vdc_rr2`, `stk_sampling_halton_rr2`: Fix corrupted
+  results with Octave >= 10 when it is built with polymorphic
+  allocators (Octave bug #66471, Debian bug #1114624).  The MEX-file
+  is now `sampling/private/stk_sampling_vdc_rr2_mex`.  If you use STK
+  in place (i.e., not as an Octave package), delete any old MEX-file
+  `sampling/stk_sampling_vdc_rr2.mex*` left over from a previous
+  build: it would shadow the new `stk_sampling_vdc_rr2.m`.
+
 ## Test functions
 
 * `stk_testfun_threehumpscamel`, `stk_testfun_sixhumpscamel`: New test

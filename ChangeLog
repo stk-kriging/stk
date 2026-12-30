@@ -1,5 +1,13 @@
 2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
 
+	NEWS.md: Mention the stk_sampling_vdc_rr2 fix
+
+	* NEWS.md: Mention the fix of stk_sampling_vdc_rr2 for Octave >= 10,
+	and warn about old MEX-files left over from a previous build, which
+	would shadow the new stk_sampling_vdc_rr2.m.
+
+2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
+
 	stk_sampling_*: Return an n x d dataframe when n = 0
 
 	* sampling/stk_sampling_vdc_rr2.m: Return an empty 0x1 dataframe
