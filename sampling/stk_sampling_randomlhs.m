@@ -102,3 +102,12 @@ end % function
 %!   assert((min(u) >= 0) && (max(u) <= 1));
 %!   assert(stk_is_lhs(x, n, dim));
 %! end
+
+%!test  % empty sample (n = 0)
+%! x = stk_sampling_randomlhs (0, 2);
+%! assert (isa (x, 'stk_dataframe') && isequal (size (x), [0 2]))
+
+%!test  % empty sample (n = 0), with column names
+%! cn = {'W', 'H'};  bx = stk_hrect ([0 0; 1 1], cn);
+%! x = stk_sampling_randomlhs (0, 2, bx);
+%! assert (isequal (size (x), [0 2]) && isequal (x.colnames, cn))
