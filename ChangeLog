@@ -1,5 +1,17 @@
 2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
 
+	stk_dataframe: Preserve the size of empty data
+
+	* arrays/@stk_dataframe/stk_dataframe.m: Preserve the size of empty
+	data (e.g., zeros (0, 2) now gives a 0x2 dataframe instead of 0x0)
+	when no column/row names are provided.  Raise an error if the number
+	of names is inconsistent with the size of empty data.  Default
+	constructor: Start from zeros (0, 0), to keep returning a 0x0
+	dataframe.  Add tests.
+	* NEWS.md: Mention this change.
+
+2026-12-30  Julien Bect  <julien.bect@centralesupelec.fr>
+
 	stk_sampling_halton_rr2: Call stk_sampling_vdc_rr2_mex directly
 
 	* sampling/stk_sampling_halton_rr2.m: Call stk_sampling_vdc_rr2_mex

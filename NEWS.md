@@ -30,6 +30,11 @@
 
 * `stk_length`: Removed.  (Had been deprecated since 2.7.0.)
 
+* `stk_dataframe`: The size of empty data is now preserved.  For
+  instance, `stk_dataframe (zeros (0, 2))` is now a 0x2 dataframe
+  (it used to be 0x0).  An error is raised if the number of column
+  names (or row names) is inconsistent with the size of empty data.
+
 ## Test functions
 
 * `stk_testfun_threehumpscamel`, `stk_testfun_sixhumpscamel`: New test
