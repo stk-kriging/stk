@@ -510,10 +510,8 @@ info = register_mex (info, relpath, 'stk_distrib_bivnorm0_cdf');
 relpath = fullfile ('arrays', '@stk_dataframe', 'private');
 info = register_mex (info, relpath, 'get_column_number');
 
-relpath = 'sampling';
-info = register_mex (info, relpath, 'stk_sampling_vdc_rr2', {}, {'primes.h'});
-
 relpath = fullfile ('sampling', 'private');
+info = register_mex (info, relpath, 'stk_sampling_vdc_rr2_mex', {}, {'primes.h'});
 info = register_mex (info, relpath, 'stk_sampling_sobol_mex');
 
 relpath = fullfile ('misc', 'pareto', 'private');

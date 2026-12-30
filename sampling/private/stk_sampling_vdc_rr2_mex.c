@@ -57,10 +57,15 @@ int     construct_permutRR_Mersenne(unsigned int b, int* permut);
  *                                                                           *
  *  MEX entry point (mexFunction)                                            *
  *                                                                           *
- *  STK_SAMPLING_VDC_RR2 computes the first N terms of the J^th              *
+ *  STK_SAMPLING_VDC_RR2_MEX computes the first N terms of the J^th          *
  *  RR2-scrambled van der Corput sequence                                    *
  *                                                                           *
- *  CALL: X = stk_sampling_vdc_rr2(N, J)                                     *
+ *  CALL: X = stk_sampling_vdc_rr2_mex (N, J)                                *
+ *                                                                           *
+ *  X is a plain N x 1 double array.  The conversion to an stk_dataframe     *
+ *  is done in stk_sampling_vdc_rr2.m: calling stk_dataframe() from here     *
+ *  with mexCallMATLAB() triggers a use-after-free in Octave >= 10 when it   *
+ *  is built with polymorphic allocators (Octave bug #66471).                *
  *                                                                           *
  *  Reference:  Ladislav Kocis and William J. Whiten (1997)                  *
  *              Computational investigations of lowdiscrepancy sequences.    *
@@ -78,7 +83,6 @@ void mexFunction
   int n_, j_, r;
   unsigned int n, j;
   double *h;
-  mxArray* xdata;
 
   n_ = 0; j_ = 0;
 
@@ -108,18 +112,12 @@ void mexFunction
   
   /*--- Do the actual computations in a subroutine -------------------------*/
 
-  xdata = mxCreateDoubleMatrix(n, 1, mxREAL);
-  h = mxGetPr(xdata);
+  X_OUT = mxCreateDoubleMatrix(n, 1, mxREAL);
+  h = mxGetPr(X_OUT);
   
   if ((r = vanDerCorput_RR2(primes_table[j - 1], n, h)) != STK_OK)
     mexErrMsgIdAndTxt("STK:stk_sampling_vdc_rr2:Sanity", 
 		      "vanDerCorput_RR2() failed with error code %d.", r);
-  
-  /*--- Create output dataframe --------------------------------------------*/
-
-  if ((r = mexCallMATLAB(1, &X_OUT, 1, &xdata, "stk_dataframe")) != 0)
-    mexErrMsgIdAndTxt("STK:stk_sampling_vdc_rr2:Sanity", 
-		      "mexCallMATLAB() failed with error code %d.", r);
 
 }
 
